@@ -289,6 +289,7 @@ function renderDeck(filter = "all") {
 
 function updateDeckTransforms() {
   const cards = [...grid.querySelectorAll(".project-card")];
+  const stepX = window.innerWidth <= 640 ? 90 : 195;
   cards.forEach((card, idx) => {
     const offset = idx - activeDeckIdx;
     card.classList.toggle("is-active", offset === 0);
@@ -301,7 +302,7 @@ function updateDeckTransforms() {
     } else if (offset < 0) {
       // Previous cards stack to the LEFT and BEHIND the active card
       const dist = Math.abs(offset);
-      const tx = -Math.min(dist, 3) * 195;
+      const tx = -Math.min(dist, 3) * stepX;
       const tz = -dist * 95;
       const sc = Math.max(0.72, 1 - dist * 0.11);
       card.style.transform = `translate3d(${tx}px, 0px, ${tz}px) scale(${sc}) rotateY(10deg)`;
@@ -311,7 +312,7 @@ function updateDeckTransforms() {
     } else {
       // Upcoming cards stack to the RIGHT and BEHIND the active card
       const dist = offset;
-      const tx = Math.min(dist, 3) * 195;
+      const tx = Math.min(dist, 3) * stepX;
       const tz = -dist * 95;
       const sc = Math.max(0.72, 1 - dist * 0.11);
       card.style.transform = `translate3d(${tx}px, 0px, ${tz}px) scale(${sc}) rotateY(-10deg)`;
@@ -339,6 +340,7 @@ function goToCard(idx) {
 
 prevBtn.addEventListener("click", () => goToCard(activeDeckIdx - 1));
 nextBtn.addEventListener("click", () => goToCard(activeDeckIdx + 1));
+window.addEventListener("resize", updateDeckTransforms);
 
 // Click side card to bring it to center
 grid.addEventListener("click", (e) => {

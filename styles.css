@@ -627,14 +627,65 @@ li + li { margin-top: 0.4rem; }
 
 @media (max-width: 980px) {
   .bento-three, .pillars-strip, .exp-cv-grid { grid-template-columns: 1fr; }
+  .hero-grid.hero-split {
+    grid-template-columns: minmax(260px, 380px) 1fr;
+    gap: 2rem;
+  }
 }
 @media (max-width: 780px) {
+  .studio-bar { padding: 0.6rem 1rem; }
   .studio-nav { display: none; }
-  .hero-grid, .hero-grid.hero-split, .two-col, .metrics-strip { grid-template-columns: 1fr; }
+  .build-badge { display: none; }
+  .frame {
+    min-height: auto;
+    padding: 2.25rem 1rem;
+  }
+  .hero-frame {
+    min-height: calc(100svh - 50px);
+    padding: 1.5rem 1rem 0;
+  }
+  .hero-grid, .hero-grid.hero-split, .two-col, .metrics-strip {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  .hero-copy {
+    order: 1;
+    padding-bottom: 0;
+    text-align: left;
+  }
+  .hero-name { font-size: clamp(2rem, 8.5vw, 2.75rem); }
+  .hero-bio { font-size: 0.96rem; line-height: 1.55; }
   .hero-portrait-side { order: 2; }
-  .hero-copy { order: 1; padding-bottom: 0; }
-  .hero-cutout { max-height: 52vh; max-width: 360px; }
+  .hero-cutout { max-height: 44svh; max-width: 290px; }
   .avatar-wrap { display: flex; justify-content: center; }
   .code-inspector, .color-picker { display: none; }
-  .deck-stage { height: 440px; }
+  .card { padding: 1.1rem 1.15rem; }
+  .card-head { flex-wrap: wrap; gap: 0.25rem 0.6rem; }
+  .cv-preview-box, .cv-preview-box iframe { min-height: 220px; }
+  .deck-stage { height: 430px; }
+  .project-card {
+    width: calc(100% - 1rem);
+    min-height: 330px;
+    padding: 1.2rem 1.15rem;
+  }
+  .proj-top { flex-direction: column; gap: 0.25rem; }
+  .proj-top h3 { font-size: 1.05rem; }
+  .proj-desc { font-size: 0.88rem; }
+  .contact-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 1.1rem 1.15rem;
+  }
+}
+@media (max-width: 520px) {
+  .deck-stage { height: 450px; }
+  .deck-hint { display: none; }
+  .pill-link { font-size: 0.74rem; padding: 0.36rem 0.7rem; }
+  .cv-actions .btn-accent,
+  .cv-actions .btn-ghost,
+  .footer-actions .btn-accent,
+  .footer-actions .btn-ghost {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
 }
