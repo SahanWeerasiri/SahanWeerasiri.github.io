@@ -384,7 +384,15 @@ function selectProject(idx) {
     scheduleAnim(() => {
       const line = document.createElement("div");
       line.className = "trace-line";
-      line.innerHTML = `<span class="trace-tag">${step.tag}</span><span>${step.text}</span><span class="trace-ok">[${step.status}]</span>`;
+      const tagSpan = document.createElement("span");
+      tagSpan.className = "trace-tag";
+      tagSpan.textContent = step.tag;
+      const textSpan = document.createElement("span");
+      textSpan.textContent = step.text;
+      const okSpan = document.createElement("span");
+      okSpan.className = "trace-ok";
+      okSpan.textContent = `[${step.status}]`;
+      line.append(tagSpan, textSpan, okSpan);
       buildTrace.appendChild(line);
 
       if (stepIdx === steps.length - 1) {
@@ -435,13 +443,25 @@ function triggerDownload(href, filename) {
   promptFeedback.textContent = `downloading ${filename}...`;
 }
 
+const UNSAFE_INPUT_RE = /(\.\.|[/\\]|%2e|\0|[;|&`$<>(){}])/i;
+const SAFE_QUERY_RE = /^[a-z0-9-\s]+$/;
+
 // Command Execution
 function executeCommand(raw) {
-  const cmd = raw.trim().toLowerCase();
+  const trimmed = String(raw || "").slice(0, 80).trim();
   promptFeedback.textContent = "";
-  if (!cmd) return;
+  if (!trimmed) return;
 
-  if (cmdHistory[cmdHistory.length - 1] !== cmd) cmdHistory.push(cmd);
+  if (UNSAFE_INPUT_RE.test(trimmed)) {
+    promptFeedback.textContent = "[SEC-GUARD] blocked unsafe path or payload";
+    return;
+  }
+
+  const cmd = trimmed.toLowerCase();
+  if (cmdHistory[cmdHistory.length - 1] !== cmd) {
+    cmdHistory.push(cmd);
+    if (cmdHistory.length > 50) cmdHistory.shift();
+  }
   historyIdx = cmdHistory.length;
 
   if (cmd === "clear" || cmd === "cls" || cmd === "whoami" || cmd === "about") {
@@ -534,6 +554,10 @@ function executeCommand(raw) {
   }
   if (cmd.startsWith("open ")) {
     const query = cmd.slice(5).trim();
+    if (!SAFE_QUERY_RE.test(query)) {
+      promptFeedback.textContent = "[SEC-GUARD] invalid project identifier";
+      return;
+    }
     const allIdx = PROJECTS.findIndex(p => p.slug.includes(query) || p.title.toLowerCase().includes(query));
     if (allIdx !== -1) {
       currentFilter = "all";
