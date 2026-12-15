@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sahan@uom-cse:~$ — Sahan Weerasiri | Cyber Security</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="cli-shell">
+    <!-- Terminal Window Header -->
+    <header class="term-topbar">
+      <div class="term-dots" aria-hidden="true">
+        <span class="dot red"></span>
+        <span class="dot amber"></span>
+        <span class="dot green"></span>
+      </div>
+      <div class="term-title">
+        <span class="prompt-user">sahan@uom-cse</span>:<span class="prompt-path" id="promptPath">~/whoami</span>
+      </div>
+      <div class="term-actions">
+        <button id="themeToggle" class="term-btn" type="button" title="Toggle Dark / Light theme">☀ Light</button>
+      </div>
+    </header>
+
+    <!-- Active Pane Viewport (Pane-Switch Mode) -->
+    <main class="term-viewport" id="termViewport" aria-live="polite">
+      <!-- PANE 1: WHOAMI (HERO) -->
+      <section class="pane active" data-pane="whoami" id="pane-whoami">
+        <div class="pane-cmd-echo">$ whoami --verbose</div>
+        <div class="hero-cli-grid">
+          <div class="hero-cli-copy">
+            <div class="cli-badge">// BSc Eng (Hons) CSE · Cyber Security · University of Moratuwa</div>
+            <h1 class="cli-name">Sahan Weerasiri</h1>
+            <p class="cli-bio">
+              I build security-first systems and practical software across the stack—from Linux kernel enforcement for AI agents and enterprise security automation at WSO2 to distributed scanners, applied cryptography, and production apps.
+            </p>
+            <div class="cli-links">
+              <a href="https://github.com/SahanWeerasiri" target="_blank" rel="noreferrer" class="cli-pill"><i class="devicon-github-original"></i> GitHub</a>
+              <a href="https://www.linkedin.com/in/sahan-weerasiri-1524482b0" target="_blank" rel="noreferrer" class="cli-pill"><i class="devicon-linkedin-plain colored"></i> LinkedIn</a>
+              <a href="mailto:smudunlahiru@gmail.com" class="cli-pill">smudunlahiru@gmail.com</a>
+              <a href="tel:+94765820661" class="cli-pill">+94 76 582 0661</a>
+            </div>
+            <div class="hero-quick-hint">
+              Click any command below to navigate, or type in the prompt (press <code>Tab</code> to autocomplete, <code>help</code> for all commands).
+            </div>
+          </div>
+
+          <div class="hero-portrait-box">
+            <div class="portrait-bar">
+              <span class="portrait-label" id="portraitModeLabel">portrait.braille</span>
+              <button type="button" class="mini-btn" id="portraitToggleBtn">Switch to Photo</button>
+            </div>
+            <pre class="braille-art" id="brailleArt" aria-label="Braille ASCII portrait of Sahan Weerasiri"></pre>
+            <img src="../profile-cutout.png" alt="Sahan Weerasiri" class="photo-cutout hidden" id="photoCutout" />
+          </div>
+        </div>
+      </section>
+
+      <!-- PANE 2: EXPERIENCE -->
+      <section class="pane" data-pane="experience" id="pane-experience">
+        <div class="pane-cmd-echo">$ cat ./experience.log</div>
+        <div class="pane-grid-2">
+          <article class="cli-card accent-border">
+            <div class="card-top">
+              <div>
+                <h3>WSO2 Lanka (Pvt) Ltd</h3>
+                <p class="role">Cyber Security Engineer Intern · Security &amp; Compliance</p>
+              </div>
+              <span class="date">2025 Nov – 2026 May</span>
+            </div>
+            <ul>
+              <li>Developed an automated vulnerability-report processing pipeline with AI categorization, semantic deduplication, OCR, and encrypted email handling.</li>
+              <li>Built an LLM-driven vulnerability report review system to validate submissions against security guidelines.</li>
+              <li>Tested the internal security portal, scan orchestrator, and FOSSA dependency scans.</li>
+              <li>Automated stale-issue SLA tracking using GitHub Actions.</li>
+            </ul>
+          </article>
+
+          <article class="cli-card">
+            <div class="card-top">
+              <div>
+                <h3>University of Moratuwa</h3>
+                <p class="role">BSc Eng (Hons) Computer Science &amp; Engineering</p>
+              </div>
+              <span class="date">2023 – Present</span>
+            </div>
+            <p class="muted">Cyber Security Stream · CGPA 3.63 / 4.0</p>
+            <div class="cli-divider"></div>
+            <div class="card-top">
+              <div>
+                <h3>Teaching Assistant — CS2053</h3>
+                <p class="role">Computer Architecture · University of Moratuwa</p>
+              </div>
+              <span class="date">2026 Jul – 2026 Nov</span>
+            </div>
+            <p class="muted">Guided undergraduates through processor datapaths, assembly, and hardware-level labs.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- PANE 3: PROJECTS (WITH DOMAIN-SPECIFIC BUILD ANIMATIONS) -->
+      <section class="pane" data-pane="projects" id="pane-projects">
+        <div class="projects-topbar">
+          <div class="pane-cmd-echo">$ ls -la ./projects/</div>
+          <div class="filter-tabs" id="filterTabs">
+            <button class="tab active" data-filter="all" type="button">All (14)</button>
+            <button class="tab" data-filter="cyber" type="button">Cyber &amp; Kernel (6)</button>
+            <button class="tab" data-filter="app" type="button">Web, Mobile &amp; Desktop (8)</button>
+          </div>
+        </div>
+
+        <div class="projects-workspace">
+          <!-- Left / Top Selectable Project Index -->
+          <aside class="project-list" id="projectList" aria-label="Project list"></aside>
+
+          <!-- Right Project Inspector with Custom Build Animation -->
+          <div class="project-inspector" id="projectInspector">
+            <div class="inspector-head">
+              <span class="inspector-cmd" id="inspectorCmd">$ ./inspect --project</span>
+              <div class="inspector-nav">
+                <button type="button" class="mini-btn" id="prevProjBtn">← Prev</button>
+                <span class="proj-counter" id="projCounter">1 / 14</span>
+                <button type="button" class="mini-btn" id="nextProjBtn">Next →</button>
+              </div>
+            </div>
+
+            <!-- Animated Build Trace Console -->
+            <div class="build-trace" id="buildTrace" aria-live="off"></div>
+
+            <!-- Decrypted / Built Project Content -->
+            <div class="project-detail" id="projectDetail"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANE 4: SKILLS -->
+      <section class="pane" data-pane="skills" id="pane-skills">
+        <div class="pane-cmd-echo">$ cat ./skills.json</div>
+        <div class="pane-grid-2">
+          <article class="cli-card">
+            <h3 class="card-sec-title">Security, Systems &amp; AI</h3>
+            <div class="skill-group">
+              <span>Security &amp; Kernel</span>
+              <div class="icon-pills">
+                <span class="tag"><i class="devicon-linux-plain"></i> Linux / eBPF</span>
+                <span class="tag">BPF-LSM</span>
+                <span class="tag">ZK Proofs</span>
+                <span class="tag">Firewalls &amp; Segmentation</span>
+                <span class="tag">AppSec &amp; Recon</span>
+                <span class="tag"><i class="devicon-oauth-plain"></i> OAuth2.0</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <span>AI, ML &amp; Automation</span>
+              <div class="icon-pills">
+                <span class="tag"><i class="devicon-python-plain colored"></i> Python</span>
+                <span class="tag">LLMs &amp; RAG</span>
+                <span class="tag"><i class="devicon-tensorflow-original colored"></i> PyTorch / ML</span>
+                <span class="tag">Prophet</span>
+                <span class="tag"><i class="devicon-selenium-original colored"></i> Selenium</span>
+                <span class="tag"><i class="devicon-githubactions-plain colored"></i> GitHub Actions</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="cli-card">
+            <h3 class="card-sec-title">Languages, Frameworks &amp; Infra</h3>
+            <div class="skill-group">
+              <span>Languages &amp; App Stack</span>
+              <div class="icon-pills">
+                <span class="tag"><i class="devicon-c-plain colored"></i> C / C++</span>
+                <span class="tag"><i class="devicon-java-plain colored"></i> Java</span>
+                <span class="tag"><i class="devicon-kotlin-plain colored"></i> Kotlin</span>
+                <span class="tag"><i class="devicon-typescript-plain colored"></i> TypeScript</span>
+                <span class="tag"><i class="devicon-nextjs-plain"></i> Next.js</span>
+                <span class="tag"><i class="devicon-react-original colored"></i> React</span>
+                <span class="tag"><i class="devicon-flutter-plain colored"></i> Flutter</span>
+                <span class="tag"><i class="devicon-fastapi-plain colored"></i> FastAPI</span>
+                <span class="tag"><i class="devicon-flask-original"></i> Flask</span>
+                <span class="tag"><i class="devicon-streamlit-plain colored"></i> Streamlit</span>
+              </div>
+            </div>
+            <div class="skill-group">
+              <span>Data &amp; Containers</span>
+              <div class="icon-pills">
+                <span class="tag"><i class="devicon-docker-plain colored"></i> Docker</span>
+                <span class="tag"><i class="devicon-mysql-plain colored"></i> MySQL</span>
+                <span class="tag"><i class="devicon-firebase-plain colored"></i> Firebase / Firestore</span>
+                <span class="tag"><i class="devicon-git-plain colored"></i> Git</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- PANE 5: AWARDS & LEADERSHIP -->
+      <section class="pane" data-pane="awards" id="pane-awards">
+        <div class="pane-cmd-echo">$ cat ./awards_and_certs.md</div>
+        <div class="pane-grid-2">
+          <article class="cli-card accent-border">
+            <h3 class="card-sec-title">Achievements &amp; Highlights</h3>
+            <ul>
+              <li><strong>ABU Robocon 2025 (Mongolia)</strong> — Sri Lanka Representative</li>
+              <li><strong>SLIoT 2025</strong> — Champions (Open Category)</li>
+              <li><strong>Tech-Triathlon 2024</strong> — 1st Runners Up (RootCode)</li>
+              <li><strong>Devthon 2026</strong> — 2nd Runners Up</li>
+              <li><strong>PREDICTA v1.0</strong> — 4th Place (IEEE Peradeniya)</li>
+              <li><strong>IEEE Ballerina 2024</strong> — Top 10 &amp; Most Popular</li>
+              <li><strong>CryptX 2024</strong> — Top 10 (USJP)</li>
+              <li><strong>Finalist:</strong> AI Sprint, IEEE AI Challenge, SpiritX, Idealize</li>
+            </ul>
+          </article>
+
+          <article class="cli-card">
+            <h3 class="card-sec-title">Leadership &amp; Certifications</h3>
+            <ul>
+              <li><strong>Activity Vice President</strong> — CSESS (2026/27)</li>
+              <li><strong>Membership Director</strong> — CSESS (2025/26)</li>
+              <li><strong>Logistic Head</strong> — IESL RoboGames (2024)</li>
+              <li><strong>Department Representative</strong> — CSE (2024)</li>
+              <li><strong>Intro to Cryptography</strong> — Simplilearn</li>
+              <li><strong>Docker, Git, NodeJS &amp; React</strong> — Simplilearn</li>
+              <li><strong>Java App Development</strong> — NIBM</li>
+              <li><strong>Programming in Python</strong> — UoM</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- PANE 6: CV -->
+      <section class="pane" data-pane="cv" id="pane-cv">
+        <div class="pane-cmd-echo">$ open ./Sahan_Weerasiri_CV_1Page.pdf</div>
+        <div class="cv-cli-wrap cli-card">
+          <div class="card-top">
+            <div>
+              <h3>Curriculum Vitae</h3>
+              <p class="muted">1-Page Condensed Resume &amp; Full 4-Page Technical CV</p>
+            </div>
+            <div class="cv-actions">
+              <a href="../Sahan_Weerasiri_CV_1Page.pdf" target="_blank" rel="noreferrer" class="btn-accent">📄 1-Page CV (PDF)</a>
+              <a href="../Sahan_Weerasiri_Full_CV.pdf" target="_blank" rel="noreferrer" class="btn-ghost">📚 Full CV (4 Pages)</a>
+            </div>
+          </div>
+          <div class="cv-preview-box">
+            <iframe src="../Sahan_Weerasiri_CV_1Page.pdf#view=FitH&toolbar=0&navpanes=0" title="Sahan Weerasiri 1-Page CV Preview" loading="lazy"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANE 7: HELP -->
+      <section class="pane" data-pane="help" id="pane-help">
+        <div class="pane-cmd-echo">$ help</div>
+        <div class="cli-card">
+          <h3 class="card-sec-title">Available Commands (Click or Type)</h3>
+          <div class="help-table">
+            <button type="button" class="help-row cmd-trigger" data-cmd="whoami">
+              <code>whoami</code><span>Hero profile &amp; Braille portrait</span>
+            </button>
+            <button type="button" class="help-row cmd-trigger" data-cmd="experience">
+              <code>experience</code><span>WSO2 internship, UoM &amp; Teaching Assistantship</span>
+            </button>
+            <button type="button" class="help-row cmd-trigger" data-cmd="projects">
+              <code>projects [--cyber | --app | --all]</code><span>14 projects with domain-specific build animations</span>
+            </button>
+            <button type="button" class="help-row cmd-trigger" data-cmd="next">
+              <code>next / prev</code><span>Step to next or previous project (or use ← / → keys)</span>
+            </button>
+            <button type="button" class="help-row cmd-trigger" data-cmd="open zk">
+              <code>open &lt;slug&gt;</code><span>Jump straight to a project (e.g. <code>open zk</code>, <code>open ebpf</code>, <code>open firewall</code>)</span>
+            </button>
+            <button type="button" class="help-row cmd-trigger" data-cmd="skills">
+              <code>skills</code><span>Cybersecurity, kernel, AI &amp; full-stack skills</span>
+            </button>
+            <button type="button" class="help-row cmd-trigger" data-cmd="awards">
+              <code>awards</code><span>Competitions, leadership &amp; certifications</span>
+            </button>
+            <button type="button" class="help-row cmd-trigger" data-cmd="cv">
+              <code>cv</code><span>Preview 1-page CV PDF inline</span>
+            </button>
+            <button type="button" class="help-row cmd-trigger" data-cmd="download cv">
+              <code>download cv [--full]</code><span>Download 1-Page CV or Full 4-Page CV PDF</span>
+            </button>
+            <button type="button" class="help-row cmd-trigger" data-cmd="theme toggle">
+              <code>theme [light | dark | toggle]</code><span>Switch between Dark Terminal and Light mode</span>
+            </button>
+            <button type="button" class="help-row cmd-trigger" data-cmd="scroll down">
+              <code>scroll [up | down]</code><span>Scroll active pane or project title list</span>
+            </button>
+            <button type="button" class="help-row cmd-trigger" data-cmd="portrait --photo">
+              <code>portrait --braille | --photo</code><span>Toggle Hero portrait between Unicode Braille and photo</span>
+            </button>
+            <button type="button" class="help-row cmd-trigger" data-cmd="clear">
+              <code>clear</code><span>Reset back to Hero view</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Interactive Command Dock + Live Prompt -->
+    <footer class="term-footer">
+      <div class="cmd-dock" role="navigation" aria-label="Quick commands">
+        <button type="button" class="cmd-chip cmd-trigger active" data-cmd="whoami">whoami</button>
+        <button type="button" class="cmd-chip cmd-trigger" data-cmd="experience">experience</button>
+        <button type="button" class="cmd-chip cmd-trigger" data-cmd="projects">projects</button>
+        <button type="button" class="cmd-chip cmd-trigger" data-cmd="skills">skills</button>
+        <button type="button" class="cmd-chip cmd-trigger" data-cmd="awards">awards</button>
+        <button type="button" class="cmd-chip cmd-trigger" data-cmd="cv">cv</button>
+        <button type="button" class="cmd-chip cmd-trigger" data-cmd="help">help</button>
+      </div>
+
+      <form class="prompt-form" id="promptForm" autocomplete="off">
+        <label for="cmdInput" class="prompt-prefix">sahan@uom-cse:~$ </label>
+        <div class="input-wrap">
+          <input
+            id="cmdInput"
+            type="text"
+            spellcheck="false"
+            autocapitalize="none"
+            placeholder="type a command (help, projects, open zk...) or click above"
+            aria-label="Terminal command input"
+          />
+          <span class="autocomplete-ghost" id="autocompleteGhost" aria-hidden="true"></span>
+        </div>
+        <span class="prompt-feedback" id="promptFeedback" aria-live="polite"></span>
+      </form>
+    </footer>
+  </div>
+
+  <script src="braille-portrait.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

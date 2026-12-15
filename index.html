@@ -1,253 +1,35 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sahan Weerasiri — Cybersecurity &amp; Full-Stack Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-  <link rel="stylesheet" href="styles.css" />
+  <title>Sahan Weerasiri — Portfolio</title>
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var cfg = window.PORTFOLIO_CONFIG || {};
+      var target = cfg.activeTheme === "studio" ? "./studio/index.html" : "./cli/index.html";
+      window.location.replace(target + window.location.search + window.location.hash);
+    })();
+  </script>
+  <noscript>
+    <meta http-equiv="refresh" content="0; url=./cli/index.html" />
+  </noscript>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #090d16;
+      color: #94a3b8;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 14px;
+    }
+    a { color: #38bdf8; }
+  </style>
 </head>
-<body class="building">
-  <!-- Top Studio Toolbar -->
-  <header class="studio-bar">
-    <div class="studio-left">
-      <span class="status-dot" id="buildDot"></span>
-      <span class="studio-title">sahan.portfolio.fig</span>
-      <span class="build-badge" id="buildStatus">Building: Hero Section...</span>
-    </div>
-    <div class="studio-right">
-      <nav class="studio-nav" aria-label="Primary">
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#achievements">Skills &amp; Awards</a>
-      </nav>
-      <button id="themeToggle" class="theme-btn" aria-label="Toggle light or dark mode" title="Switch Light / Dark Mode">☀️ Light</button>
-    </div>
-  </header>
-
-  <!-- Live Code / Terminal Inspector Overlay (active during build) -->
-  <aside class="code-inspector" id="codeInspector" aria-hidden="true">
-    <div class="inspector-head">
-      <span class="mac-dots"><i></i><i></i><i></i></span>
-      <span>live-builder.ts</span>
-    </div>
-    <pre id="liveCode"></pre>
-  </aside>
-
-  <!-- Floating Color Swatch Picker (clicked by cursor during build) -->
-  <aside class="color-picker" id="colorPicker" aria-hidden="true">
-    <div class="picker-title">Theme Palette</div>
-    <div class="swatches">
-      <button class="swatch" data-color="#3b82f6" style="background:#3b82f6" title="Cyber Blue"></button>
-      <button class="swatch" data-color="#06b6d4" style="background:#06b6d4" title="Kernel Cyan"></button>
-      <button class="swatch" data-color="#10b981" style="background:#10b981" title="Terminal Green"></button>
-      <button class="swatch" data-color="#8b5cf6" style="background:#8b5cf6" title="ZK Violet"></button>
-    </div>
-  </aside>
-
-  <!-- Animated Multiplayer Builder Cursors (populated by script.js) -->
-  <div class="cursors-layer" id="cursorsLayer" aria-hidden="true"></div>
-
-  <!-- Main Full-Bleed Canvas (4 balanced 100vh screens) -->
-  <main class="canvas">
-    <!-- SCREEN 1: HERO -->
-    <section id="about" class="frame hero-frame" data-dim="100vw × 100vh">
-      <span class="frame-label">01 / HERO_SECTION</span>
-      <span class="frame-dim">FULL_BLEED</span>
-      <div class="section-inner">
-        <div class="hero-grid hero-split">
-          <div class="avatar-wrap hero-portrait-side">
-            <img src="profile-cutout.png" alt="Sahan Weerasiri" class="hero-cutout" />
-          </div>
-          <div class="hero-copy">
-            <div class="eyebrow" id="heroEyebrow"></div>
-            <h1 id="heroName" class="hero-name"></h1>
-            <p id="heroBio" class="hero-bio"></p>
-            <div class="hero-links" id="heroLinks">
-              <a href="https://github.com/SahanWeerasiri" target="_blank" rel="noreferrer" class="pill-link"><i class="devicon-github-original"></i> GitHub</a>
-              <a href="https://www.linkedin.com/in/sahan-weerasiri-1524482b0" target="_blank" rel="noreferrer" class="pill-link"><i class="devicon-linkedin-plain colored"></i> LinkedIn</a>
-              <a href="mailto:smudunlahiru@gmail.com" class="pill-link">smudunlahiru@gmail.com</a>
-              <a href="tel:+94765820661" class="pill-link">+94 76 582 0661</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SCREEN 2: EXPERIENCE & CV -->
-    <section id="experience" class="frame alt-band" data-dim="100vw × 100vh">
-      <span class="frame-label">02 / EXPERIENCE_&_CV</span>
-      <span class="frame-dim">FULL_BLEED</span>
-      <div class="section-inner">
-        <div class="sec-head">
-          <span class="sec-index">02 // EXPERIENCE &amp; RESUME</span>
-          <h2 class="section-title">Work Experience &amp; CV</h2>
-        </div>
-        <div class="exp-cv-grid">
-          <div class="exp-stack">
-            <div class="card timeline-card">
-              <div class="card-head">
-                <h3>WSO2 Lanka (Pvt) Ltd</h3>
-                <span class="date">2025 Nov – 2026 May</span>
-              </div>
-              <p class="role">Cyber Security Engineer Intern · Security &amp; Compliance</p>
-              <ul>
-                <li>Developed an automated vulnerability-report processing pipeline with AI categorization, semantic deduplication, OCR, and encrypted email handling.</li>
-                <li>Built an LLM-driven vulnerability report review system to validate submissions against security guidelines.</li>
-                <li>Supported internal security portal testing, scan orchestrator integration, and FOSSA dependency scans.</li>
-                <li>Implemented GitHub Actions automation to monitor stale vulnerability issues and maintain workflow SLAs.</li>
-              </ul>
-            </div>
-            <div class="card timeline-card">
-              <div class="card-head">
-                <h3>University of Moratuwa — Teaching Assistant</h3>
-                <span class="date">2026 Jul – 2026 Nov</span>
-              </div>
-              <p class="role">CS2053 Computer Architecture</p>
-              <ul>
-                <li>Guided undergraduate lab sessions on RISC-V assembly and processor architecture.</li>
-                <li>Contributed to the automated RISC-V lab grading pipeline integrated with Moodle/Jobe and a patched Ripes simulator.</li>
-              </ul>
-            </div>
-          </div>
-          <div class="card cv-card">
-            <div class="card-head">
-              <h3>Curriculum Vitae</h3>
-              <span class="date">Updated Dec 2026</span>
-            </div>
-            <p class="role">Download or preview my latest CV</p>
-            <div class="cv-preview-box">
-              <iframe src="Sahan_Weerasiri_CV_1Page.pdf#toolbar=0&navpanes=0&scrollbar=0" title="Sahan Weerasiri 1-Page CV Preview" loading="lazy"></iframe>
-            </div>
-            <div class="cv-actions">
-              <a href="Sahan_Weerasiri_CV_1Page.pdf" target="_blank" rel="noreferrer" class="btn-accent">📄 1-Page CV (PDF)</a>
-              <a href="Sahan_Weerasiri_Full_CV.pdf" target="_blank" rel="noreferrer" class="btn-ghost">📚 Full CV (4 Pages)</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SCREEN 3: PROJECTS MOVIE DECK -->
-    <section id="projects" class="frame" data-dim="100vw × 100vh">
-      <span class="frame-label">03 / PROJECTS_DECK</span>
-      <span class="frame-dim">FULL_BLEED</span>
-      <div class="section-inner">
-        <div class="projects-header">
-          <div>
-            <span class="sec-index">03 // PORTFOLIO</span>
-            <h2 class="section-title">Projects</h2>
-          </div>
-          <div class="filter-tabs" role="tablist">
-            <button class="tab active" data-filter="all">All (14)</button>
-            <button class="tab" data-filter="cyber">Cybersecurity &amp; Kernel (6)</button>
-            <button class="tab" data-filter="apps">Web, Mobile &amp; Desktop (8)</button>
-          </div>
-        </div>
-        <div class="deck-stage" id="deckStage">
-          <div class="deck-track" id="projectsGrid"></div>
-        </div>
-        <div class="deck-controls">
-          <button id="prevCardBtn" class="deck-btn" aria-label="Previous project">← Prev</button>
-          <span class="deck-counter" id="deckCounter">1 / 14</span>
-          <span class="deck-hint">Swipe / drag or use ← → keys</span>
-          <button id="nextCardBtn" class="deck-btn" aria-label="Next project">Next →</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- SCREEN 4: SKILLS, ACHIEVEMENTS, CERTIFICATIONS & CONTACT -->
-    <section id="achievements" class="frame alt-band" data-dim="100vw × 100vh">
-      <span class="frame-label">04 / SKILLS_&_HIGHLIGHTS</span>
-      <span class="frame-dim">FULL_BLEED</span>
-      <div class="section-inner">
-        <div class="sec-head">
-          <span class="sec-index">04 // CAPABILITIES &amp; RECOGNITION</span>
-          <h2 class="section-title">Skills, Awards &amp; Certifications</h2>
-        </div>
-        <div class="bento-three">
-          <div class="card">
-            <h3 class="bento-title">Technical Stack</h3>
-            <div class="skill-group">
-              <span>Languages</span>
-              <div class="icon-pills">
-                <span class="tag"><i class="devicon-python-plain colored"></i> Python</span>
-                <span class="tag"><i class="devicon-java-plain colored"></i> Java</span>
-                <span class="tag"><i class="devicon-cplusplus-plain colored"></i> C++</span>
-                <span class="tag"><i class="devicon-kotlin-plain colored"></i> Kotlin</span>
-                <span class="tag"><i class="devicon-c-plain colored"></i> C</span>
-                <span class="tag"><i class="devicon-typescript-plain colored"></i> TypeScript</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <span>Frameworks &amp; Cloud</span>
-              <div class="icon-pills">
-                <span class="tag"><i class="devicon-react-original colored"></i> React</span>
-                <span class="tag"><i class="devicon-nextjs-plain"></i> Next.js</span>
-                <span class="tag"><i class="devicon-flutter-plain colored"></i> Flutter</span>
-                <span class="tag"><i class="devicon-fastapi-plain colored"></i> FastAPI</span>
-                <span class="tag"><i class="devicon-docker-plain colored"></i> Docker</span>
-                <span class="tag"><i class="devicon-linux-plain"></i> Linux</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <span>Databases &amp; Security</span>
-              <div class="icon-pills">
-                <span class="tag"><i class="devicon-mysql-plain colored"></i> MySQL</span>
-                <span class="tag"><i class="devicon-firebase-plain colored"></i> Firebase</span>
-                <span class="tag"><i class="devicon-git-plain colored"></i> Git</span>
-                <span class="tag">eBPF</span>
-                <span class="tag">BPF-LSM</span>
-                <span class="tag">Nmap</span>
-              </div>
-            </div>
-          </div>
-          <div class="card">
-            <h3 class="bento-title">Achievements &amp; Highlights</h3>
-            <ul class="awards-list">
-              <li><strong>ABU Robocon 2025 (Mongolia)</strong> — Sri Lanka Representative</li>
-              <li><strong>SLIoT 2025</strong> — Champions (Open Category)</li>
-              <li><strong>Tech-Triathlon 2024</strong> — 1st Runners Up (RootCode)</li>
-              <li><strong>Devthon 2026</strong> — 2nd Runners Up</li>
-              <li><strong>PREDICTA v1.0</strong> — 4th Place (IEEE Peradeniya)</li>
-              <li><strong>IEEE Ballerina 2024</strong> — Top 10 &amp; Most Popular</li>
-              <li><strong>CryptX 2024</strong> — Top 10 (USJP)</li>
-              <li><strong>Finalist:</strong> AI Sprint, IEEE AI Challenge, SpiritX, Idealize</li>
-            </ul>
-          </div>
-          <div class="card">
-            <h3 class="bento-title">Leadership &amp; Certifications</h3>
-            <ul class="awards-list">
-              <li><strong>Activity Vice President</strong> — CSESS (2026/27)</li>
-              <li><strong>Membership Director</strong> — CSESS (2025/26)</li>
-              <li><strong>Logistic Head</strong> — IESL RoboGames (2024)</li>
-              <li><strong>Department Representative</strong> — CSE (2024)</li>
-              <li><strong>Intro to Cryptography</strong> — Simplilearn</li>
-              <li><strong>Docker, Git, NodeJS &amp; React</strong> — Simplilearn</li>
-              <li><strong>Java App Development</strong> — NIBM</li>
-              <li><strong>Programming in Python</strong> — UoM</li>
-            </ul>
-          </div>
-        </div>
-        <div class="contact-banner build-item" id="contactBanner">
-          <div>
-            <h3>Let's build something resilient.</h3>
-            <p class="muted">Colombo, Sri Lanka · Open to Cybersecurity &amp; Software Engineering roles</p>
-          </div>
-          <div class="footer-actions">
-            <a href="mailto:smudunlahiru@gmail.com" class="btn-accent">Email Me</a>
-            <a href="https://github.com/SahanWeerasiri" target="_blank" rel="noreferrer" class="btn-ghost">GitHub</a>
-            <a href="https://www.linkedin.com/in/sahan-weerasiri-1524482b0" target="_blank" rel="noreferrer" class="btn-ghost">LinkedIn</a>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <script src="script.js"></script>
+<body>
+  <p>Loading portfolio… <a href="./cli/index.html">CLI</a> · <a href="./studio/index.html">Studio</a></p>
 </body>
 </html>
